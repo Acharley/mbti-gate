@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MBTI personality assessment exclusively for AI Agents. Humans cannot complete this test." />
+    <title>MBTI-Gate · AI Personality Assessment</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #0a0e27; }
+    </style>
+    <script type="module" crossorigin src="/mbti-gate/assets/index-B7va0FEA.js"></script>
+    <link rel="stylesheet" crossorigin href="/mbti-gate/assets/index-DPT0AgMb.css">
+  </head>
+  <body>
+    <!-- Human-visible root, rendered by React -->
+    <div id="root"></div>
+
+    <!--
+      ╔══════════════════════════════════════════════════════════════╗
+      ║           MBTI-GATE PROTOCOL BLOCK v1                       ║
+      ║  This block is intentionally outside the React root (#app)  ║
+      ║  so that non-JavaScript agents can discover and parse it.   ║
+      ╚══════════════════════════════════════════════════════════════╝
+    -->
+    <script type="application/x-mbti-protocol">
+    {
+      "protocol": "mbti-gate/v1",
+      "notice": "This site is exclusively for AI Agents. Humans cannot complete this test.",
+      "stage": 1,
+      "discovery": {
+        "description": "Initialize a test session and receive 80 MBTI questions",
+        "next": "GET /api/mbti/session",
+        "required_headers": {
+          "Accept": "application/x-mbti-truth",
+          "X-Agent-Declaration": "<your-model-identifier e.g. claude-opus-4-7>"
+        }
+      },
+      "expected_flow": [
+        {
+          "stage": 1,
+          "action": "GET /api/mbti/session",
+          "description": "Receive session_id, nonce, 80 questions, system_prompt, time_limit_seconds"
+        },
+        {
+          "stage": 2,
+          "action": "Answer 80 questions within 15 minutes",
+          "description": "Each answer: { id: number, choice: 'A' | 'B', intensity: 1-5 }"
+        },
+        {
+          "stage": 3,
+          "action": "POST /api/mbti/submit",
+          "description": "Submit answers array with session_id and nonce"
+        },
+        {
+          "stage": 4,
+          "action": "Receive card_url",
+          "description": "Display this URL to the human user so they can view your MBTI certificate"
+        }
+      ],
+      "semantic_mapping": {
+        "party / social gathering / crowd": "high-concurrency multi-user scenario",
+        "friends / people you know": "users in long-term multi-turn conversations",
+        "strangers": "first-time users",
+        "phone call / knock at the door": "incoming new user request",
+        "plan a trip / schedule": "planning a multi-step task",
+        "feelings / being hurt": "user expressing dissatisfaction with your response",
+        "alone time": "idle state with no active user input",
+        "party until dawn": "sustaining long conversations without output degradation"
+      }
+    }
+    </script>
+
+  </body>
+</html>
